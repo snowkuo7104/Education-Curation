@@ -1,0 +1,225 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>TIE 展覽觀展規劃學習單</title>
+<style>
+  :root{--bg:#111;--fg:#fff;--muted:#cfcfcf;--accent:#00d1b2;}
+  html,body{margin:0;padding:0;font-family:"微軟正黑體", "Noto Sans TC", system-ui, -apple-system, Segoe UI, Roboto, Arial, "PingFang TC", "Heiti TC", sans-serif;background:#f7f7f7;color:#222;}
+  header{background:var(--bg);color:var(--fg);padding:24px 20px;}
+  header h1{margin:0;font-size:28px;letter-spacing:0.5px;}
+  header p{margin:4px 0 0;color:var(--muted);}
+  main{max-width:1000px;margin:24px auto;padding:0 16px 64px;}
+  .card{background:#fff;border-radius:14px;box-shadow:0 8px 22px rgba(0,0,0,.08);padding:18px 18px 8px;margin-bottom:16px;border:1px solid #eee;}
+  .card h2{margin:6px 4px 12px;font-size:22px;}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:8px;}
+  label{font-size:14px;color:#555;margin-bottom:6px;display:block;}
+  input[type="text"],input[type="date"],textarea,select{
+    width:100%;padding:10px 12px;border:1px solid #ddd;border-radius:10px;font-size:15px;box-sizing:border-box;background:#fff;
+  }
+  textarea{min-height:86px;resize:vertical;line-height:1.6;}
+  table{width:100%;border-collapse:collapse;margin:8px 0 14px;}
+  th, td{border:1px solid #e6e6e6;padding:10px;vertical-align:top;}
+  th{background:#fafafa;text-align:left;}
+  .actions{position:sticky;bottom:0;left:0;right:0;background:rgba(255,255,255,.85);backdrop-filter:saturate(120%) blur(6px);border-top:1px solid #eee;padding:12px 16px;display:flex;gap:10px;justify-content:flex-end;align-items:center;}
+  button{appearance:none;border:none;border-radius:12px;padding:12px 16px;font-size:15px;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.08);}
+  .primary{background:var(--bg);color:#fff;}
+  .outline{background:#fff;color:#222;border:1px solid #ddd;}
+  .hint{color:#666;font-size:13px;margin:0 2px 6px;}
+  .muted{color:#888;}
+  .grid-1{display:grid;grid-template-columns:1fr;gap:12px;}
+  footer{max-width:1000px;margin:0 auto;padding:0 16px 24px;color:#888;font-size:12px;}
+  .kicker{font-size:13px;color:#999;margin:2px 0 10px;}
+</style>
+</head>
+<body>
+  <header>
+    <h1>TIE 展覽觀展規劃學習單（小組線上填寫）</h1>
+    <p>本表僅包含：① 觀展目標設定　② 展覽觀察面向　（填寫完成後可下載為 Word 檔）</p>
+  </header>
+  <main>
+    <section class="card">
+      <div class="kicker">基本資料</div>
+      <div class="row">
+        <div>
+          <label>組別名稱</label>
+          <input type="text" id="groupName" placeholder="例如：A3 — 智慧永續組">
+        </div>
+        <div>
+          <label>組長與組員（請加逗號分隔）</label>
+          <input type="text" id="members" placeholder="王小明（組長）, 李小華, 陳O安">
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <label>指定展區</label>
+          <input type="text" id="zone" placeholder="例如：智慧永續館、未來科技館…">
+        </div>
+        <div>
+          <label>觀展日期</label>
+          <input type="date" id="visitDate">
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <label>預計觀展時間（起）</label>
+          <input type="text" id="timeStart" placeholder="例如：09:30">
+        </div>
+        <div>
+          <label>預計觀展時間（訖）</label>
+          <input type="text" id="timeEnd" placeholder="例如：13:00">
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>第一部分｜觀展目標設定</h2>
+      <p class="hint">建議出發前完成，釐清本次小組觀展的聚焦方向與紀錄方式</p>
+      <div class="grid-1">
+        <div>
+          <label>1️⃣ 我們這組想從 TIE 展中觀察到什麼？</label>
+          <textarea id="goal1" placeholder="請具體寫出 2–3 點觀察重點"></textarea>
+        </div>
+        <div>
+          <label>2️⃣ 我們希望學到哪些「策展手法」？</label>
+          <textarea id="goal2" placeholder="例如：敘事編排、展品分區、互動設計、動線與視覺…"></textarea>
+        </div>
+        <div>
+          <label>3️⃣ 我們打算聚焦在哪一類議題（AI、永續、健康科技…）？</label>
+          <textarea id="goal3" placeholder="可列出主要與次要主題"></textarea>
+        </div>
+        <div>
+          <label>4️⃣ 我們預計如何記錄資料？（拍照、筆記、訪談）</label>
+          <textarea id="goal4" placeholder="請說明分工與使用工具"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>第二部分｜展覽觀察面向</h2>
+      <p class="hint">請在現場依六大面向觀察與紀錄；每欄至少填 2–3 點</p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:22%">觀察面向</th>
+            <th style="width:28%">觀察重點</th>
+            <th>小組紀錄</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. 策展主題與理念</strong></td>
+            <td class="muted">主題是否清楚？是否有故事線？主題與展品的關係？</td>
+            <td><textarea id="o1" placeholder="請紀錄具體觀察與例子"></textarea></td>
+          </tr>
+          <tr>
+            <td><strong>2. 展品與內容呈現</strong></td>
+            <td class="muted">展品如何分區？媒介（影片/模型/互動螢幕…）？文字資訊清晰度？</td>
+            <td><textarea id="o2" placeholder="請紀錄具體觀察與例子"></textarea></td>
+          </tr>
+          <tr>
+            <td><strong>3. 空間與動線設計</strong></td>
+            <td class="muted">入口/出口流暢？視覺焦點/導引？是否易迷失？</td>
+            <td><textarea id="o3" placeholder="請紀錄具體觀察與例子"></textarea></td>
+          </tr>
+          <tr>
+            <td><strong>4. 互動與觀眾體驗</strong></td>
+            <td class="muted">可操作/體驗？印象深刻的互動？</td>
+            <td><textarea id="o4" placeholder="請紀錄具體觀察與例子"></textarea></td>
+          </tr>
+          <tr>
+            <td><strong>5. 視覺與氛圍設計</strong></td>
+            <td class="muted">色彩/燈光/字型一致性？是否強化主題感？</td>
+            <td><textarea id="o5" placeholder="請紀錄具體觀察與例子"></textarea></td>
+          </tr>
+          <tr>
+            <td><strong>6. 行銷與延伸設計</strong></td>
+            <td class="muted">QR Code/社群活動/紀念品/海報？如何延伸觀展體驗？</td>
+            <td><textarea id="o6" placeholder="請紀錄具體觀察與例子"></textarea></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <div class="actions">
+    <button class="outline" onclick="previewPrint()">列印紙本</button>
+    <button class="primary" onclick="exportToWord()">下載為 Word 檔</button>
+  </div>
+
+  <footer>
+    本頁面為可離線使用的純前端檔案。學生可直接於瀏覽器填寫後，按下「下載為 Word 檔」交回。
+  </footer>
+
+<script>
+  // 將使用者填寫的內容組成 Word 兼容的 HTML，並下載為 .doc 檔
+  function exportToWord(){
+    const v = (id) => (document.getElementById(id)?.value || "").replace(/\n/g, "<br>");
+    const today = new Date().toISOString().slice(0,10);
+
+    const docHTML = `
+      <html xmlns:o='urn:schemas-microsoft-com:office:office'
+            xmlns:w='urn:schemas-microsoft-com:office:word'
+            xmlns='http://www.w3.org/TR/REC-html40'>
+      <head><meta charset='utf-8'><title>TIE 展覽觀展規劃學習單</title>
+      <style>
+        body{font-family:"微軟正黑體", "Noto Sans TC", Arial, sans-serif; line-height:1.6;}
+        h1{font-size:22pt;margin:0 0 8pt;}
+        h2{font-size:14pt;margin:16pt 0 6pt;}
+        table{width:100%;border-collapse:collapse;margin:8pt 0;}
+        th,td{border:1px solid #999;padding:6pt;vertical-align:top;font-size:11pt;}
+        th{background:#f2f2f2;text-align:left;}
+        .meta td{border:none;padding:2pt 4pt;}
+        .muted{color:#666;}
+      </style>
+      </head>
+      <body>
+        <h1>TIE 展覽觀展規劃學習單（小組）</h1>
+        <table class="meta">
+          <tr><td><strong>組別名稱：</strong>${v('groupName')}</td><td><strong>組長與組員：</strong>${v('members')}</td></tr>
+          <tr><td><strong>指定展區：</strong>${v('zone')}</td><td><strong>觀展日期：</strong>${v('visitDate')||today}</td></tr>
+          <tr><td><strong>時間（起）：</strong>${v('timeStart')}</td><td><strong>時間（訖）：</strong>${v('timeEnd')}</td></tr>
+        </table>
+
+        <h2>第一部分｜觀展目標設定</h2>
+        <table>
+          <tr><th style="width:32%">1️⃣ 我們想從 TIE 展中觀察到什麼？</th><td>${v('goal1')}</td></tr>
+          <tr><th>2️⃣ 我們希望學到哪些「策展手法」？</th><td>${v('goal2')}</td></tr>
+          <tr><th>3️⃣ 我們聚焦的議題</th><td>${v('goal3')}</td></tr>
+          <tr><th>4️⃣ 我們的紀錄方式與分工</th><td>${v('goal4')}</td></tr>
+        </table>
+
+        <h2>第二部分｜展覽觀察面向</h2>
+        <table>
+          <tr><th style="width:22%">觀察面向</th><th style="width:28%">觀察重點</th><th>小組紀錄</th></tr>
+          <tr><td><strong>1. 策展主題與理念</strong></td><td class="muted">主題是否清楚？是否有故事線？主題與展品的關係？</td><td>${v('o1')}</td></tr>
+          <tr><td><strong>2. 展品與內容呈現</strong></td><td class="muted">展品如何分區？媒介（影片/模型/互動螢幕…）？文字資訊清晰度？</td><td>${v('o2')}</td></tr>
+          <tr><td><strong>3. 空間與動線設計</strong></td><td class="muted">入口/出口流暢？視覺焦點/導引？是否易迷失？</td><td>${v('o3')}</td></tr>
+          <tr><td><strong>4. 互動與觀眾體驗</strong></td><td class="muted">可操作/體驗？印象深刻的互動？</td><td>${v('o4')}</td></tr>
+          <tr><td><strong>5. 視覺與氛圍設計</strong></td><td class="muted">色彩/燈光/字型一致性？是否強化主題感？</td><td>${v('o5')}</td></tr>
+          <tr><td><strong>6. 行銷與延伸設計</strong></td><td class="muted">QR Code/社群活動/紀念品/海報？如何延伸觀展體驗？</td><td>${v('o6')}</td></tr>
+        </table>
+      </body></html>`;
+
+    const blob = new Blob(['\ufeff', docHTML], { type: "application/msword" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    const filename = `TIE_觀展規劃學習單_${(document.getElementById('groupName').value||'小組')}.doc`;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(()=>{
+      URL.revokeObjectURL(url);
+      a.remove();
+    }, 500);
+  }
+
+  function previewPrint(){
+    window.print();
+  }
+</script>
+</body>
+</html>
